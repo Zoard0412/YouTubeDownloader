@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>YouTubeDownloader</string>
+	<key>CFBundleExecutable</key>
+	<string>YouTubeDownloader</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>hu.szotyi.youtubedownloader</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>hu</string>
+		<string>en</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>pl</string>
+		<string>pt</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>YouTubeDownloader</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.2</string>
+	<key>CFBundleVersion</key>
+	<string>3</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.video</string>
+	<key>LSHasLocalizedDisplayName</key>
+	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>To save the downloaded videos here if you choose this folder.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>To save the downloaded videos here if you choose this folder.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>To save the downloaded videos here if you choose this folder.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Downloads YouTube videos, playlists and channels. Downloading is done by yt-dlp, processing by FFmpeg.</string>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>To save the downloaded videos here if you choose this folder.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>To save the downloaded videos here if you choose this folder.</string>
+</dict>
+</plist>

@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "YouTube Downloader";
+"CFBundleName" = "YouTube Downloader";
+"NSHumanReadableCopyright" = "Pobiera filmy, playlisty i kanały z YouTube. Pobieraniem zajmuje się yt-dlp, a przetwarzaniem FFmpeg.";
+"NSDownloadsFolderUsageDescription" = "Aby zapisywać tu pobrane filmy, jeśli wybierzesz ten folder.";
+"NSDocumentsFolderUsageDescription" = "Aby zapisywać tu pobrane filmy, jeśli wybierzesz ten folder.";
+"NSDesktopFolderUsageDescription" = "Aby zapisywać tu pobrane filmy, jeśli wybierzesz ten folder.";
+"NSRemovableVolumesUsageDescription" = "Aby zapisywać tu pobrane filmy, jeśli wybierzesz ten folder.";
+"NSNetworkVolumesUsageDescription" = "Aby zapisywać tu pobrane filmy, jeśli wybierzesz ten folder.";

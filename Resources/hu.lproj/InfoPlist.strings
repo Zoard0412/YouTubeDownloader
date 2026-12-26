@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "YouTube Letöltő";
+"CFBundleName" = "YouTube Letöltő";
+"NSHumanReadableCopyright" = "YouTube-videók, lejátszási listák és csatornák letöltése. A letöltést a yt-dlp, a feldolgozást az FFmpeg végzi.";
+"NSDownloadsFolderUsageDescription" = "A letöltött videók mentéséhez, ha ide kéred őket.";
+"NSDocumentsFolderUsageDescription" = "A letöltött videók mentéséhez, ha ide kéred őket.";
+"NSDesktopFolderUsageDescription" = "A letöltött videók mentéséhez, ha ide kéred őket.";
+"NSRemovableVolumesUsageDescription" = "A letöltött videók mentéséhez, ha ide kéred őket.";
+"NSNetworkVolumesUsageDescription" = "A letöltött videók mentéséhez, ha ide kéred őket.";

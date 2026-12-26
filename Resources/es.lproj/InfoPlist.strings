@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "YouTube Downloader";
+"CFBundleName" = "YouTube Downloader";
+"NSHumanReadableCopyright" = "Descarga vídeos, listas y canales de YouTube. De la descarga se encarga yt-dlp y del procesamiento, FFmpeg.";
+"NSDownloadsFolderUsageDescription" = "Para guardar aquí los vídeos descargados si eliges esta carpeta.";
+"NSDocumentsFolderUsageDescription" = "Para guardar aquí los vídeos descargados si eliges esta carpeta.";
+"NSDesktopFolderUsageDescription" = "Para guardar aquí los vídeos descargados si eliges esta carpeta.";
+"NSRemovableVolumesUsageDescription" = "Para guardar aquí los vídeos descargados si eliges esta carpeta.";
+"NSNetworkVolumesUsageDescription" = "Para guardar aquí los vídeos descargados si eliges esta carpeta.";

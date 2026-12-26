@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "YouTube Downloader";
+"CFBundleName" = "YouTube Downloader";
+"NSHumanReadableCopyright" = "Scarica video, playlist e canali di YouTube. Il download è affidato a yt-dlp, l’elaborazione a FFmpeg.";
+"NSDownloadsFolderUsageDescription" = "Per salvare qui i video scaricati, se scegli questa cartella.";
+"NSDocumentsFolderUsageDescription" = "Per salvare qui i video scaricati, se scegli questa cartella.";
+"NSDesktopFolderUsageDescription" = "Per salvare qui i video scaricati, se scegli questa cartella.";
+"NSRemovableVolumesUsageDescription" = "Per salvare qui i video scaricati, se scegli questa cartella.";
+"NSNetworkVolumesUsageDescription" = "Per salvare qui i video scaricati, se scegli questa cartella.";

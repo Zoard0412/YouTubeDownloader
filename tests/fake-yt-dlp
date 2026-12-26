@@ -1,0 +1,72 @@
+#!/usr/bin/python3
+"""Ál-motor a sorkezelő teszteléséhez, hálózat nélkül. A videó azonosítójának eleje dönti el a viselkedést."""
+import json, os, sys, time
+a = sys.argv[1:]
+if "--version" in a: print("2026.01.01"); sys.exit()
+url = a[-1]
+def out(tag, o): print(tag, json.dumps(o), flush=True)
+def err(m): print("ERROR: [youtube] x: " + m, file=sys.stderr, flush=True); sys.exit(1)
+if "--flat-playlist" in a:
+    # Az első listázást korlátozza a YouTube.
+    flag = os.environ.get("FAKE_LIST_BLOCKED")
+    if flag and not os.path.exists(flag):
+        open(flag, "w").close(); err("HTTP Error 429: Too Many Requests")
+    ids = os.environ.get("FAKE_IDS", "okay0000001,okay0000002,okay0000003").split(",")
+    if url.endswith("/streams"): print("ERROR: [youtube:tab] @x: This channel does not have a streams tab", file=sys.stderr); sys.exit(1)
+    if url.endswith("/shorts"): ids = ["shrt0000001"]
+    for i, v in enumerate(ids, 1):
+        print(json.dumps({"id": v, "title": "Azonos cím" if v.startswith("same") else "Videó " + v, "duration": 60, "playlist_index": i,
+                          "playlist_title": "Teszt: lista?", "playlist_channel": "Teszt/Csatorna"}), flush=True)
+    sys.exit()
+vid = url.split("v=")[1]
+folder = a[a.index("-P") + 1]
+log = os.environ.get("FAKE_LOG")
+if log: open(log, "a").write(vid + "\n")
+seen = os.path.join(folder, "seen")
+first = not os.path.exists(seen); open(seen, "w").close()
+if vid.startswith("priv"): err("Private video. Sign in if you've been granted access to this video")
+if vid.startswith("live"): print("[download] X does not pass filter (live_status), skipping ..", flush=True); sys.exit()
+if vid.startswith("flak") and first: err("unable to download video data: HTTP Error 403: Forbidden")
+if vid.startswith("bot") and first: err("Sign in to confirm you're not a bot.")
+if vid.startswith("full"): err("unable to write data: [Errno 28] No space left on device")
+if "-x" in a:
+    # Csak hang: egyetlen sáv, a végén a kért formátumú fájl.
+    want = a[a.index("--audio-format") + 1] if "--audio-format" in a else "opus"
+    if log: open(log, "a").write("hang %s %s\n" % (vid, want))
+    size, name, part = 500000, vid + ".webm", os.path.join(folder, vid + ".webm.part")
+    out("@@I", {"title": "Videó " + vid, "channel": "Teszt", "duration": 60, "vcodec": "none", "acodec": "opus", "filesize": size, "format_id": "251"})
+    print("@@F NA", flush=True)
+    done = os.path.getsize(part) if os.path.exists(part) else 0
+    if log and done: open(log, "a").write("resume %s %d\n" % (vid, done))
+    while done < size:
+        time.sleep(0.05 if not vid.startswith("slow") else 0.3)
+        with open(part, "ab") as f: f.write(b"x" * 100000)
+        done += 100000
+        out("@@P", {"status": "downloading", "downloaded_bytes": done, "total_bytes": size, "speed": 1e6, "filename": name})
+    out("@@P", {"status": "finished", "total_bytes": size, "filename": name})
+    out("@@PP", {"status": "started", "postprocessor": "ExtractAudio"})
+    final = os.path.join(folder, vid + "." + want)
+    os.rename(part, final)
+    out("@@D", final)
+    sys.exit()
+huge = vid.startswith("huge")
+size = 10**14 if huge else 1000000
+title = "Azonos cím" if vid.startswith("same") else "Videó " + vid
+out("@@I", {"title": title, "channel": "Teszt", "duration": 60, "width": 1920, "height": 1080, "fps": 30, "vcodec": "vp09", "acodec": "opus", "dynamic_range": "SDR"})
+out("@@F", [{"format_id": "1", "filesize": size, "vcodec": "vp09"}, {"format_id": "2", "filesize": 100000, "vcodec": "none"}])
+if huge: time.sleep(20); sys.exit()
+part = os.path.join(folder, vid + ".f1.part")
+done = os.path.getsize(part) if os.path.exists(part) else 0
+print("folytatva innen:", done, file=sys.stderr, flush=True)
+if log and done: open(log, "a").write("resume %s %d\n" % (vid, done))
+while done < size:
+    time.sleep(0.05 if not vid.startswith("slow") else 0.2)
+    with open(part, "ab") as f: f.write(b"x" * 100000)
+    done += 100000
+    out("@@P", {"status": "downloading", "downloaded_bytes": done, "total_bytes": size, "speed": 2e6, "filename": vid + ".f1.webm"})
+out("@@P", {"status": "finished", "total_bytes": size, "filename": vid + ".f1.webm"})
+out("@@P", {"status": "finished", "total_bytes": 100000, "filename": vid + ".f2.webm"})
+out("@@PP", {"status": "started", "postprocessor": "Merger"})
+final = os.path.join(folder, vid + ".mkv")
+os.rename(part, final)
+out("@@D", final)

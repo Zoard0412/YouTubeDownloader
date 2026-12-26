@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "YouTube Downloader";
+"CFBundleName" = "YouTube Downloader";
+"NSHumanReadableCopyright" = "Lädt YouTube-Videos, Playlists und Kanäle. Den Download übernimmt yt-dlp, die Verarbeitung FFmpeg.";
+"NSDownloadsFolderUsageDescription" = "Zum Speichern der geladenen Videos, wenn dieser Ordner gewählt wird.";
+"NSDocumentsFolderUsageDescription" = "Zum Speichern der geladenen Videos, wenn dieser Ordner gewählt wird.";
+"NSDesktopFolderUsageDescription" = "Zum Speichern der geladenen Videos, wenn dieser Ordner gewählt wird.";
+"NSRemovableVolumesUsageDescription" = "Zum Speichern der geladenen Videos, wenn dieser Ordner gewählt wird.";
+"NSNetworkVolumesUsageDescription" = "Zum Speichern der geladenen Videos, wenn dieser Ordner gewählt wird.";
